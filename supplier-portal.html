@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>멀티교육 LMS 어드민 — 기업교육 정산 포털 (데모)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif; background: #f4f6f9; color: #1f2937; font-size: 14px; }
+  .topbar { background: #1e293b; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .badge-demo { background: #334155; color: #93c5fd; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .user-pill { font-size: 13px; color: #cbd5e1; }
+  .layout { display: grid; grid-template-columns: 210px 1fr; min-height: calc(100vh - 48px); }
+  .side { background: #fff; border-right: 1px solid #e2e8f0; padding: 18px 12px; }
+  .nav-item { padding: 10px 12px; border-radius: 8px; margin-bottom: 4px; color: #475569; font-weight: 600; cursor: pointer; }
+  .nav-item.active { background: #eff6ff; color: #1d4ed8; }
+  .main { padding: 24px 28px; }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; }
+  .page-head h1 { margin: 0; font-size: 20px; }
+  .page-head p { margin: 4px 0 0; color: #64748b; font-size: 13px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 12px; color: #64748b; }
+  .kpi .val { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .kpi .val.warn { color: #dc2626; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .card-bar { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+  th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12px; }
+  tr:hover { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .pill.done { background: #dcfce7; color: #166534; }
+  .pill.unpaid { background: #fee2e2; color: #b91c1c; }
+  .form-card { padding: 18px 20px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+  input, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-family: inherit; font-size: 13px; }
+  textarea { min-height: 76px; resize: vertical; }
+  .btn-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .btn { border: none; border-radius: 7px; padding: 9px 16px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-sub { background: #e2e8f0; color: #334155; }
+  #notice { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">멀티교육 LMS 어드민 <span class="badge-demo">가상 데모 포털</span></div>
+    <div class="user-pill">● 로그인됨: 박지훈 대리 (기업교육운영팀)</div>
+  </div>
+  <div class="layout">
+    <aside class="side">
+      <div class="nav-item">운영 대시보드</div>
+      <div class="nav-item active">기업교육 정산 조회</div>
+      <div class="nav-item">수강생 · 수료 관리</div>
+      <div class="nav-item">강사 배정 현황</div>
+      <div class="nav-item">정산 확인 요청</div>
+    </aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>2026년 11월 기업교육 정산 내역 (총 12건)</h1>
+          <p>사내 레거시 LMS 정산 시스템 · API 미지원 (웹 조회 전용)</p>
+        </div>
+        <div style="font-size:12.5px; color:#64748b;">조회 기준: 2026-11-01 ~ 2026-11-30</div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">전체 교육 정산 건수</div><div class="val">12건</div></div>
+        <div class="kpi"><div class="lbl">총 합계 금액 (VAT포함)</div><div class="val">₩54,890,000</div></div>
+        <div class="kpi"><div class="lbl">정산 완료</div><div class="val">9건</div></div>
+        <div class="kpi"><div class="lbl">미정산 (확인 필요)</div><div class="val warn">3건 · ₩15,180,000</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-bar">
+          <strong>기업교육 전자세금계산서 목록 (2026-11)</strong>
+          <span style="font-size:12px; color:#64748b;">전체 12건 표시</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>정산번호</th>
+              <th>교육완료일</th>
+              <th>기업명</th>
+              <th>진행 과정</th>
+              <th class="num">공급가액</th>
+              <th class="num">세액</th>
+              <th class="num">합계금액</th>
+              <th>상태</th>
+              <th>담당자 이메일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ED-2611-001</td><td>2026-11-03</td><td>한빛물류</td><td>전사 AI 실무 워크숍 (60명)</td><td class="num">6,620,000</td><td class="num">662,000</td><td class="num">7,282,000</td><td><span class="pill done">정산완료</span></td><td>hrd@hanbit-logi.example</td></tr>
+            <tr><td>ED-2611-002</td><td>2026-11-05</td><td>서연바이오</td><td>직무별 AI 부트캠프 (40명)</td><td class="num">8,360,000</td><td class="num">836,000</td><td class="num">9,196,000</td><td><span class="pill done">정산완료</span></td><td>edu@seoyeonbio.example</td></tr>
+            <tr><td>ED-2611-003</td><td>2026-11-07</td><td>그린바스켓</td><td>전사 AI 실무 워크숍 (50명)</td><td class="num">5,520,000</td><td class="num">552,000</td><td class="num">6,072,000</td><td><span class="pill unpaid">미정산</span></td><td>hr@greenbasket.example</td></tr>
+            <tr><td>ED-2611-004</td><td>2026-11-10</td><td>올리브금융</td><td>임원·리더 AX 전략 특강</td><td class="num">2,500,000</td><td class="num">250,000</td><td class="num">2,750,000</td><td><span class="pill done">정산완료</span></td><td>learn@olivefin.example</td></tr>
+            <tr><td>ED-2611-005</td><td>2026-11-12</td><td>동해에너지</td><td>온라인 LMS 연간 과정 (80명)</td><td class="num">4,320,000</td><td class="num">432,000</td><td class="num">4,752,000</td><td><span class="pill done">정산완료</span></td><td>hrd@donghae-en.example</td></tr>
+            <tr><td>ED-2611-006</td><td>2026-11-14</td><td>하버테크</td><td>직무별 AI 부트캠프 (25명)</td><td class="num">5,500,000</td><td class="num">550,000</td><td class="num">6,050,000</td><td><span class="pill unpaid">미정산</span></td><td>training@harbortech.example</td></tr>
+            <tr><td>ED-2611-007</td><td>2026-11-17</td><td>청담메디컬</td><td>전사 AI 실무 워크숍 (30명)</td><td class="num">3,420,000</td><td class="num">342,000</td><td class="num">3,762,000</td><td><span class="pill done">정산완료</span></td><td>ops@cd-med.example</td></tr>
+            <tr><td>ED-2611-008</td><td>2026-11-19</td><td>코리아리테일</td><td>임원·리더 AX 전략 특강</td><td class="num">2,500,000</td><td class="num">250,000</td><td class="num">2,750,000</td><td><span class="pill done">정산완료</span></td><td>people@k-retail.example</td></tr>
+            <tr><td>ED-2611-009</td><td>2026-11-21</td><td>성수모빌리티</td><td>온라인 LMS 연간 과정 (50명)</td><td class="num">2,780,000</td><td class="num">278,000</td><td class="num">3,058,000</td><td><span class="pill unpaid">미정산</span></td><td>finance@seongsu-mob.example</td></tr>
+            <tr><td>ED-2611-010</td><td>2026-11-24</td><td>한빛물류</td><td>임원·리더 AX 전략 특강</td><td class="num">2,500,000</td><td class="num">250,000</td><td class="num">2,750,000</td><td><span class="pill done">정산완료</span></td><td>hrd@hanbit-logi.example</td></tr>
+            <tr><td>ED-2611-011</td><td>2026-11-26</td><td>블루오션제약</td><td>전사 AI 실무 워크숍 (30명)</td><td class="num">3,420,000</td><td class="num">342,000</td><td class="num">3,762,000</td><td><span class="pill done">정산완료</span></td><td>hr@blueocean-ph.example</td></tr>
+            <tr><td>ED-2611-012</td><td>2026-11-28</td><td>노바반도체</td><td>임원·리더 AX 전략 특강</td><td class="num">2,460,000</td><td class="num">246,000</td><td class="num">2,706,000</td><td><span class="pill done">정산완료</span></td><td>edu@novasemi.example</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-bar">
+          <strong>미정산 기업 확인 요청 등록</strong>
+          <span style="font-size:12px; color:#dc2626;">※ 등록 버튼 클릭 시 기업 교육 담당자에게 정산 확인 메일이 발송됩니다</span>
+        </div>
+        <form class="form-card" onsubmit="event.preventDefault(); document.getElementById('notice').style.display='block';">
+          <div class="form-grid">
+            <div>
+              <label for="f-company">대상 기업</label>
+              <input id="f-company" type="text" placeholder="예: 그린바스켓 외 2개사" />
+            </div>
+            <div>
+              <label for="f-amount">총 미정산 금액</label>
+              <input id="f-amount" type="text" placeholder="예: 15,180,000원" />
+            </div>
+          </div>
+          <div>
+            <label for="f-memo">요청 메시지</label>
+            <textarea id="f-memo" placeholder="미정산 정산번호와 입금 확인 요청 내용을 입력하세요."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="reset" class="btn btn-sub">초기화</button>
+            <button type="submit" class="btn btn-primary">정산 확인 요청 발송</button>
+          </div>
+          <div id="notice">정산 확인 요청이 접수되었습니다. (데모)</div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
